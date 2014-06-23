@@ -3,7 +3,7 @@ _Let's not go there._
 
 ## Apple/OSX
 
-### Install Command Line Tools (XCode not necessary)
+### Install Command Line Tools
 For Snow Leopard (10.6): use [OS X GCC
 Installer](https://github.com/kennethreitz/osx-gcc-installer/).
 
