@@ -4,9 +4,17 @@ _Let's not go there._
 ## Apple/OSX
 
 ### Install Command Line Tools (XCode not necessary)
-1. Check [XCode Command Line Tools Homebrew Compatibility Chart](https://github.com/mxcl/homebrew/wiki/Xcode)
-2. Install [XCode Command Line Tools](https://developer.apple.com/downloads/index.action#)
-**Note:** _You will need an Apple ID_
+For Snow Leopard (10.6): use [OS X GCC
+Installer](https://github.com/kennethreitz/osx-gcc-installer/).
+
+For Lion (10.7) or Mountain Lion (10.8): use [Command Line Tools for
+XCode](https://developer.apple.com/downloads/index.action).
+
+For Mavericks (10.9): run `sudo xcodebuild -license` and follow the instructions
+to accept the XCode agreement.  Then run `xcode-select --install` in your
+terminal and then click "Install".
+
+[XCode Command Line Tools Homebrew Compatibility Chart](https://github.com/mxcl/homebrew/wiki/Xcode)
 
 ### Setup Ruby/Rails (OSX)
 1. Install [homebrew](http://mxcl.github.com/homebrew/)
