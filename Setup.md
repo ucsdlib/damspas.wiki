@@ -33,6 +33,12 @@ terminal and then click "Install".
 1. Install [rbenv](https://github.com/sstephenson/rbenv)
 
     ``` sh
+    $ brew install rbenv
+    ```
+
+    or:
+
+    ``` sh
     $ git clone https://github.com/sstephenson/rbenv.git ~/.rbenv
     $ git clone https://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
     ```
@@ -75,7 +81,7 @@ terminal and then click "Install".
 * Ruby 2.0.0+ ```$ ruby -v```
 * Rails 4.0.5+ ```$ rails -v```
 * git ```$ git --version```
-* node ```$ note --version```
+* node ```$ node --version```
 
 ### Check out DAMSPAS from GIT
 1. Clone Project: ```git clone https://github.com/ucsdlib/damspas.git```
@@ -85,10 +91,10 @@ terminal and then click "Install".
 5. Copy Fedora Sample: ```cp config/fedora.yml.sample config/fedora.yml```
 6. Copy Solr Sample: ```cp config/solr.yml.sample config/solr.yml```
 7. Copy Secret Token Sample: ```cp config/initializers/secret_token.rb.sample config/initializers/secret_token.rb```
-    Edit ```config/initializers/secret_token.rb``` and replace the long hex string with a new random string (you can generate a new random key with ```rake secret``` or ```openssl rand 64 -hex```).
-8. Install gems: ```bundle install```
+8. Edit ```config/initializers/secret_token.rb``` and replace the long hex string with a new random string (you can generate a new random key with ```rake secret``` or ```openssl rand 64 -hex```).
+9. Install gems: ```bundle install```
     For RHEL, need to install packages: automake, gcc-c++, libxml2-devel, libxslt-devel, sqlite-devel.
-9. Update DB: ```bundle exec rake db:migrate```
+10. Update DB: ```bundle exec rake db:migrate```
 
 ### Running DAMS PAS
 
