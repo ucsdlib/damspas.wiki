@@ -30,49 +30,52 @@ terminal and then click "Install".
     $ brew install automake
     ```
 
-1. Install [RVM](https://rvm.io/rvm/install/)
+1. Install [rbenv](https://github.com/sstephenson/rbenv)
 
     ``` sh
-    $ curl -L https://get.rvm.io > rvm.sh
-    $ sh rvm.sh
+    $ git clone https://github.com/sstephenson/rbenv.git ~/.rbenv
+    $ git clone https://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
     ```
 
-1. Start RVM
-   ``` sh
-   $ source /Users/<username>/.rvm/scripts/rvm
-   ```
+1. Update your .bashrc to use rbenv by default:
 
-1. Install Ruby 1.9.3 and set as default
-
-    ``` sh
-    $ rvm get head && rvm reload
-    $ rvm install 1.9.3
+    ```
+    export PATH=$HOME/.rbenv/bin:$PATH
+    eval "$(rbenv init -)"
     ```
 
-1. Confirm Ruby 1.9.3+ is default ruby
+1. Install Ruby 2.0.0-p481 and set as default
 
     ``` sh
-    $ rvm list default
+    $ rbenv install 2.0.0-p481
+    $ rbenv global 2.0.0-p481
     ```
 
-    _If the version shown is **not** 1.9.3+, set default directly. [More information about RVM defaults...] (https://rvm.io/rubies/default/)_
+1. Confirm Ruby 2.0.0 is the default ruby
 
     ``` sh
-    $ rvm --default use 1.9.3
+    $ ruby --version
     ```
 
-1. Install Rails 3.2.13+ (and confirm version)
+    _If the version shown is **not** 2.0.0+, set default directly.
+
+1. Install Rails 4.0.5+ (and confirm version)
 
     ``` sh
-    $ gem install rails -v ">=3.2.13"
+    $ gem install rails -v ">=4.0.5"
     $ rails -v
+    ```
+2. Install [Node.js](http://nodejs.org/) (for updating Javascript libraries with bower)
+
+    ``` sh
+    $ brew install node
     ```
 
 ### Prerequisites (confirm all commands below return correct versions)
-* Ruby 1.9.3+ ```$ ruby -v```
-* Rails 3.2.13+ ```$ rails -v```
+* Ruby 2.0.0+ ```$ ruby -v```
+* Rails 4.0.5+ ```$ rails -v```
 * git ```$ git --version```
-* [node](http://nodejs.org/)([on github](https://github.com/joyent/node))
+* node ```$ note --version```
 
 ### Check out DAMSPAS from GIT
 1. Clone Project: ```git clone https://github.com/ucsdlib/damspas.git```
@@ -83,11 +86,9 @@ terminal and then click "Install".
 6. Copy Solr Sample: ```cp config/solr.yml.sample config/solr.yml```
 7. Copy Secret Token Sample: ```cp config/initializers/secret_token.rb.sample config/initializers/secret_token.rb```
     Edit ```config/initializers/secret_token.rb``` and replace the long hex string with a new random string (you can generate a new random key with ```rake secret``` or ```openssl rand 64 -hex```).
-8. Open config/fedora.yml, copy gimili URL to development and test URL (if not runnning DAMS Repo locally)
-9. Open solr.yml, copy gimili URL to development URL and test URL (if not running DAMS REPO locally)
-10. Install gems: ```bundle install```
+8. Install gems: ```bundle install```
     For RHEL, need to install packages: automake, gcc-c++, libxml2-devel, libxslt-devel, sqlite-devel.
-11. Update DB: ```bundle exec rake db:migrate```
+9. Update DB: ```bundle exec rake db:migrate```
 
 ### Running DAMS PAS
 
@@ -144,14 +145,14 @@ Production deployment is typically done using Passenger (mod_rails) paired with 
 5. Configure Apache, taking the configuration directives from the module install output, and placing them in a file that will be loaded by Apache.  In MacOSX, the file should be in ```/etc/apache2/other/```, in RHEL, it should be in ```/etc/httpd/conf.d/```.  This should be named something ```passenger.conf``` and look like:
 
     ```
-    LoadModule passenger_module /home/escowles/.rvm/gems/ruby-1.9.3-p374/gems/passenger-3.0.19/ext/apache2/mod_passenger.so
-    PassengerRoot /home/escowles/.rvm/gems/ruby-1.9.3-p374/gems/passenger-3.0.19
-    PassengerRuby /home/escowles/.rvm/wrappers/ruby-1.9.3-p374/ruby
+    LoadModule passenger_module /usr/local/var/rbenv/versions/2.0.0-p481/lib/ruby/gems/2.0.0/gems/passenger-4.0.44/buildout/apache2/mod_passenger.so
+    PassengerRoot /usr/local/var/rbenv/versions/2.0.0-p481/lib/ruby/gems/2.0.0/gems/passenger-4.0.44
+    PassengerDefaultRuby /usr/local/var/rbenv/versions/2.0.0-p481/bin/ruby
     PassengerBufferResponse off # disable buffering to allow streaming large files
-    <Directory /var/www/html/dams>
+    <Directory /var/www/html/damspas>
       Allow from all
       Options -MultiViews
-      RackBaseURI /dams
+      RackBaseURI /damspas
       RailsEnv "development"
     </Directory>
     ```
@@ -163,14 +164,14 @@ Production deployment is typically done using Passenger (mod_rails) paired with 
    RewriteLog /var/log/apache2/rewrite.log
    RewriteLogLevel 9
    RewriteCond %{REQUEST_URI} /users
-   RewriteRule ^/users(.*) /dams/users/$1 [P,L]
+   RewriteRule ^/users(.*) /damspas/users/$1 [P,L]
    ```
 
 6. Create a symlink from the web space to the ```public``` directory of DAMS PAS:
 
     ``` sh
     $ cd /var/www/html
-    $ ln -s /pub/hydration/public dams
+    $ ln -s /path/to/damspas/public damspas
     ```
 
     On MacOSX, the web root will be in /Library/WebServer/Documents by default.
@@ -181,43 +182,4 @@ Production deployment is typically done using Passenger (mod_rails) paired with 
     $ sudo apachectl restart
     ```
 
-    DAMS PAS will be available at http://localhost/dams/
-
-## Upgrading to Ruby 2.0 / Rails 4.0:
-1. Install Ruby 2.0
-
-    ``` sh
-    rvm install ruby-2.0.0-p0
-    rvm use --default ruby-2.0.0-p0
-    ```
-
-2. Update DAMS PAS and update gems:
-
-    ``` sh
-    cd /pub/damspas
-    git checkout feature/rails4
-    git pull
-    bundle install
-    ```
-
-### If you're using Passenger, you will also need to update it:
-1. Install Passenger:
-
-    ``` sh
-    gem install passenger
-    passenger-install-apache2-module
-    ```
-
-2. Update Apache configuration with whatever the module installer outputs, something like:
-
-    ```
-    LoadModule passenger_module /path/to/rvm/gems/ruby-2.0.0-p0/gems/passenger-4.0.16/buildout/apache2/mod_passenger.so
-    PassengerRoot /path/to/rvm/gems/ruby-2.0.0-p0/gems/passenger-4.0.16
-    PassengerDefaultRuby /path/to/rvm/wrappers/ruby-2.0.0-p0/ruby
-    ```
-
-3. Restart Apache:
-
-    ``` sh
-    sudo apachectl restart
-    ```
+    DAMS PAS will be available at http://localhost/damspas/
