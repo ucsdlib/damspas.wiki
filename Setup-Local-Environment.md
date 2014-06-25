@@ -72,7 +72,7 @@ terminal and then click "Install".
 * Ruby 1.9.3+ ```$ ruby -v```
 * Rails 3.2.13+ ```$ rails -v```
 * git ```$ git --version```
-* nodejs and npm
+* [node](http://nodejs.org/)([on github](https://github.com/42dev/bower-rails))
 
 ### Check out DAMSPAS from GIT
 1. Clone Project: ```git clone https://github.com/ucsdlib/damspas.git```
