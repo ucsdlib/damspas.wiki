@@ -1,9 +1,7 @@
 **JSON configuration:**
 
-bower.json file is created in damspas root directory. 
-To specify your dependencies under lib or vendor name to install 
-them into the corresponding directories.
-use [Defining a package in bower.json](http://bower.io/#defining-a-package) as reference.
+bower.json file is created in damspas root directory, which specify the dependencies under lib or vendor to install them into the corresponding directories.
+Use [Defining a package in bower.json](http://bower.io/#defining-a-package) as reference.
 
 **Once you are done with bower.json, you can run:**
 
