@@ -1,9 +1,8 @@
 **JSON configuration:**
-```
+
 bower.json file is located at damspas root directory. 
 To specify your dependencies under lib or vendor name to install 
 them into the corresponding directories.
-```
 
 **Once you are done with bower.json, you can run:**
 
