@@ -1,1 +1,1 @@
-Welcome to the damspas wiki!
+* [Setup Instructions](Setup)
