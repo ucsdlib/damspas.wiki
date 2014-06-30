@@ -1,8 +1,10 @@
 **1. Update JSON configuration:**
+
 bower.json file is created in damspas root directory, which specify the dependencies under lib or vendor to install them into the corresponding directories.
 Use [Defining a package in bower.json](http://bower.io/#defining-a-package) as reference.
 
 **2. Run rake tasks:**
+
 Once you are done with bower.json, you can run:
 * `rake bower:install` to install packages
 * `rake bower:update` to update packages
@@ -12,5 +14,6 @@ Once you are done with bower.json, you can run:
 * `rake bower:resolve` to resolve relative asset paths in components
 
 **3. Add Reference:**
+
 Add scripts reference to app/assets/javascripts/application.js manifest
 
