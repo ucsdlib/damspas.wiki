@@ -50,25 +50,26 @@ terminal and then click "Install".
     eval "$(rbenv init -)"
     ```
 
-1. Install Ruby 2.0.0-p481 and set as default
+1. Install Ruby 2.1.2 and set as default
 
     ``` sh
-    $ rbenv install 2.0.0-p481
-    $ rbenv global 2.0.0-p481
+    $ rbenv install 2.1.2
+    $ rbenv global 2.1.2
+    $ gem install bundler
     ```
 
-1. Confirm Ruby 2.0.0 is the default ruby
+1. Confirm Ruby 2.1.2 is the default ruby
 
     ``` sh
     $ ruby --version
     ```
 
-    _If the version shown is **not** 2.0.0+, set default directly.
+    _If the version shown is **not** 2.1.2+, set default directly.
 
-1. Install Rails 4.0.5+ (and confirm version)
+1. Install Rails 4.1.4+ (and confirm version)
 
     ``` sh
-    $ gem install rails -v ">=4.0.5"
+    $ gem install rails -v ">=4.1.4"
     $ rails -v
     ```
 2. Install [Node.js](http://nodejs.org/) (for updating Javascript libraries with bower)
@@ -78,8 +79,8 @@ terminal and then click "Install".
     ```
 
 ### Prerequisites (confirm all commands below return correct versions)
-* Ruby 2.0.0+ ```$ ruby -v```
-* Rails 4.0.5+ ```$ rails -v```
+* Ruby 2.1.2+ ```$ ruby -v```
+* Rails 4.1.4+ ```$ rails -v```
 * git ```$ git --version```
 * node ```$ node --version```
 
