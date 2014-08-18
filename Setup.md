@@ -33,7 +33,7 @@ terminal and then click "Install".
 1. Install [rbenv](https://github.com/sstephenson/rbenv)
 
     ``` sh
-    $ brew install rbenv
+    $ brew install rbenv ruby-build rbenv-gem-rehash
     ```
 
     or:
@@ -41,6 +41,7 @@ terminal and then click "Install".
     ``` sh
     $ git clone https://github.com/sstephenson/rbenv.git ~/.rbenv
     $ git clone https://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
+    $ git clone https://github.com/sstephenson/rbenv-gem-rehash.git ~/.rbenv/plugins/rbenv-gem-rehash
     ```
 
 1. Update your .bashrc to use rbenv by default:
