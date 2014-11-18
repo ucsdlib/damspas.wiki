@@ -26,7 +26,7 @@ $ mkdir -p /pub/capistrano/shared/config
 $ ~/bin/update_config.sh
 ```
 
-reinstall passenger
+install passenger apache module
 ``` sh
 $ passenger-install-apache2-module
 ```
@@ -39,3 +39,18 @@ PassengerRoot /home/conan/.rbenv/versions/2.0.0-p481/lib/ruby/gems/2.0.0/gems/pa
 PassengerDefaultRuby /home/conan/.rbenv/versions/2.0.0-p481/bin/ruby
 </IfModule>
 ```
+
+## Upgrading ruby
+first, update rbenv and ruby-build:
+```sh
+$ cd ~/.rbenv
+$ git pull
+$ cd plugins/ruby-build
+$ git pull
+```
+then install a new version of ruby and make it the default:
+```sh
+$ rbenv install 2.1.4
+$ rbenv global 2.1.4
+```
+make sure to reinstall the bundler and passenger gems, and re-install the passenger module and configuration following the same process above.
