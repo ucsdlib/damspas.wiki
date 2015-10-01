@@ -67,7 +67,8 @@ terminal and then click "Install".
     $ brew install node
     ```
 
-### Prerequisites (confirm all commands below return correct versions. Note this can easily get out of date. To be sure, look at the .ruby-version file in the repository.)
+### Prerequisites
+Confirm all commands below return correct versions. Note this can easily get out of date. To be sure, look at the .ruby-version file in the repository.
 * Ruby 2.2.3+ ```$ ruby -v```
 * git ```$ git --version```
 * node ```$ node --version```
