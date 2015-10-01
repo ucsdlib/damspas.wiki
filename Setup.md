@@ -4,12 +4,6 @@ _Let's not go there._
 ## Apple/OSX
 
 ### Install Command Line Tools
-For Snow Leopard (10.6): use [OS X GCC
-Installer](https://github.com/kennethreitz/osx-gcc-installer/).
-
-For Lion (10.7) or Mountain Lion (10.8): use [Command Line Tools for
-XCode](https://developer.apple.com/downloads/index.action).
-
 For Mavericks (10.9): run `sudo xcodebuild -license` and follow the instructions
 to accept the XCode agreement.  Then run `xcode-select --install` in your
 terminal and then click "Install".
@@ -51,37 +45,30 @@ terminal and then click "Install".
     eval "$(rbenv init -)"
     ```
 
-1. Install Ruby 2.1.2 and set as default
+1. Install Ruby 2.2.3 and set as default
 
     ``` sh
-    $ rbenv install 2.1.2
-    $ rbenv global 2.1.2
+    $ rbenv install 2.2.3
+    $ rbenv global 2.2.3
     $ gem install bundler
     ```
 
-1. Confirm Ruby 2.1.2 is the default ruby
+1. Confirm Ruby 2.2.3 is the default ruby
 
     ``` sh
     $ ruby --version
     ```
 
-    _If the version shown is **not** 2.1.2+, set default directly.
+    _If the version shown is **not** 2.2.3+, set default directly.
 
-1. Install Rails 4.1.4+ (and confirm version)
-
-    ``` sh
-    $ gem install rails -v ">=4.1.4"
-    $ rails -v
-    ```
 2. Install [Node.js](http://nodejs.org/) (for updating Javascript libraries with bower)
 
     ``` sh
     $ brew install node
     ```
 
-### Prerequisites (confirm all commands below return correct versions)
-* Ruby 2.1.2+ ```$ ruby -v```
-* Rails 4.1.4+ ```$ rails -v```
+### Prerequisites (confirm all commands below return correct versions. Note this can easily get out of date. To be sure, look at the .ruby-version file in the repository.)
+* Ruby 2.2.3+ ```$ ruby -v```
 * git ```$ git --version```
 * node ```$ node --version```
 
@@ -92,11 +79,12 @@ terminal and then click "Install".
 4. Copy DB Sample: ```cp config/database.yml.sample config/database.yml```
 5. Copy Fedora Sample: ```cp config/fedora.yml.sample config/fedora.yml```
 6. Copy Solr Sample: ```cp config/solr.yml.sample config/solr.yml```
-7. Copy Secret Token Sample: ```cp config/initializers/secret_token.rb.sample config/initializers/secret_token.rb```
-8. Edit ```config/initializers/secret_token.rb``` and replace the long hex string with a new random string (you can generate a new random key with ```rake secret``` or ```openssl rand 64 -hex```).
-9. Install gems: ```bundle install```
+7. Copy Devise initializer: ```cp config/initializers/devise.rb.sample config/initializers/devise.rb```
+8. Copy Secret Token Sample: ```cp config/initializers/secret_token.rb.sample config/initializers/secret_token.rb```
+9. Edit ```config/initializers/secret_token.rb``` and replace the long hex string with a new random string (you can generate a new random key with ```rake secret``` or ```openssl rand 64 -hex```).
+10. Install gems: ```bundle install```
     For RHEL, need to install packages: automake, gcc-c++, libxml2-devel, libxslt-devel, sqlite-devel.
-10. Update DB: ```bundle exec rake db:migrate```
+11. Update DB: ```bundle exec rake db:migrate```
 
 ### Running DAMS PAS
 
