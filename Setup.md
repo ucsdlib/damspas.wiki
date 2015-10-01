@@ -83,9 +83,10 @@ Confirm all commands below return correct versions. Note this can easily get out
 7. Copy Devise initializer: ```cp config/initializers/devise.rb.sample config/initializers/devise.rb```
 8. Copy Secret Token Sample: ```cp config/initializers/secret_token.rb.sample config/initializers/secret_token.rb```
 9. Edit ```config/initializers/secret_token.rb``` and replace the long hex string with a new random string (you can generate a new random key with ```rake secret``` or ```openssl rand 64 -hex```).
-10. Install gems: ```bundle install```
+10. Edit the ```wowza_directory``` to value in ```config/environments/test.rb``` to point to a dummy `streaming.key` file on your local machine
+11. Install gems: ```bundle install```
     For RHEL, need to install packages: automake, gcc-c++, libxml2-devel, libxslt-devel, sqlite-devel.
-11. Update DB: ```bundle exec rake db:migrate```
+12. Update DB: ```bundle exec rake db:migrate```
 
 ### Running DAMS PAS
 
