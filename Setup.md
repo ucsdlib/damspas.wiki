@@ -11,10 +11,10 @@ terminal and then click "Install".
 [XCode Command Line Tools Homebrew Compatibility Chart](https://github.com/mxcl/homebrew/wiki/Xcode)
 
 ### Setup Ruby/Rails (OSX)
-1. Install [homebrew](http://mxcl.github.com/homebrew/)
+1. Install [homebrew](http://brew.sh/)
 
     ``` sh
-    $ curl https://raw.github.com/mxcl/homebrew/go > homebrew.rb
+    $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
     $ ruby homebrew.rb
     ```
 
