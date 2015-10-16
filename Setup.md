@@ -15,7 +15,6 @@ terminal and then click "Install".
 
     ``` sh
     $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-    $ ruby homebrew.rb
     ```
 
 1. Install automake
